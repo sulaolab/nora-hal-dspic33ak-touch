@@ -7,18 +7,11 @@ Small, readable capacitive-touch HAL for Microchip dsPIC33AK devices — part of
 
 > Want to run it on hardware first?
 > Start with [dspic33ak-hal-starter](https://github.com/sulaolab/dspic33ak-hal-starter),
-> which vendors validated snapshots of the NORA-HAL repositories and provides a
-> ready-to-build MPLAB X project for the dsPIC33AK Curiosity board — including the
-> module `k` bring-up console for these pads.
+> which provides a ready-to-build hardware integration for the dsPIC33AK
+> Curiosity board, including a bring-up and tuning console for these pads.
 
-> **This repository is a published snapshot, not the development tree.** Every
-> file under `src/` is byte-identical to its counterpart in
-> `dspic33ak-hal-starter`, which is in turn byte-identical to the audio-board
-> project that runs these sources on hardware. Fixes flow *into* here from that
-> validated tree — see [docs/nora_migration.md](docs/nora_migration.md).
-
-The three touch pads of the Curiosity Platform motherboard work with this HAL and
-nothing else: it is an open implementation written from the family reference manual
+This HAL directly supports the three touch pads of the Curiosity Platform
+motherboard. It is an open implementation written from the family reference manual
 and bench measurement, **not** Microchip's QTouch Modular Library. See
 [Provenance](#provenance) for what that means precisely.
 
@@ -202,16 +195,15 @@ compiles for such a part, not so that touch works on it.
 
 ## Provenance
 
-Written for the `dspic33ak-audio-dsp-sonora` firmware from DS70005591 ch.18 (ITC),
-the DFP SFR header, and measurements on this same board. **No vendor touch-library
+Implemented from DS70005591 ch.18 (ITC), the DFP SFR header, and measurements on
+the dsPIC33A Curiosity Platform. **No vendor touch-library
 source, header or binary was consulted, and no vendor detection algorithm was
 inspected.** The file headers state this per file. Behavioural observation of a
 vendor demo — pads respond, at roughly this sensitivity — was used; nothing was
 disassembled.
 
 This is not a claim that the implementation is better than the vendor's. It is a
-claim about its licence: it is this project's own code, MIT-0, and therefore
-publishable with the rest of the starter.
+licence-provenance statement: it is this project's own code, MIT-0.
 
 ## Scope and limitations
 
@@ -227,8 +219,8 @@ Does not provide, and leaves to the integrator:
   documented use of this block)
 * long press, double tap, or any application state built on the events
 * per-board calibration storage
-* the console that drives the tuning procedure (it lives in the consumer, where
-  the command parser is — see `dspic33ak-hal-starter`, module `k`)
+* the console that drives the tuning procedure (see the bring-up/tuning console in
+  `dspic33ak-hal-starter`)
 
 ## License
 
